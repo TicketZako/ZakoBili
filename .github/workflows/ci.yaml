@@ -161,6 +161,10 @@ jobs:
               "${build_python}" -m pip install --upgrade pip
               export PYO3_PYTHON="${build_python}"
               export PYTHON_SYS_EXECUTABLE="${build_python}"
+              python3 -m pip uninstall -y nuitka || true
+              rm -rf /opt/python-3.13/lib/python3.13/site-packages/nuitka \
+                     /opt/python-3.13/lib/python3.13/site-packages/Nuitka* \
+                     /opt/python-3.13/lib/python3.13/site-packages/nuitka*
               "${build_python}" -m pip install -r requirements.txt --prefix=/opt/python-3.13
               python3 ./script/build_ultimate.py
             '
